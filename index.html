@@ -35,6 +35,7 @@
 <body class="p-3 bg-white dark:bg-black text-black dark:text-white" style="font-family: Redaction; font-weight: 50;">
     
     <!--HEADER-->
+    <!--HEADER-->
     <header class="sticky grid grid-cols-2 sm:grid-cols-5 gap-1 text-sm sm:text-xs">
         <div class="col-span-1 sm:col-span-1 text-left pb-3 sm:py-0">
             <h1>
@@ -42,11 +43,9 @@
             </h1>
         </div>
         <div class="col-span-1 hidden sm:block"></div>
+        <div class="col-span-1 hidden sm:block"></div>
         <div class="col-span-1">
-            <a href="/about" class="block sm:hidden">ABOUT</a>
-        </div>
-        <div class="col-span-1">
-            <button id="aboutCheck" onclick="swapContent()" class="hidden sm:block">ABOUT</button>
+            <button id="aboutCheck" onclick="swapContent()">ABOUT</button>
         </div>
         <div class="col-span-1 text-center sm:text-right">
             <div class="hidden sm:block leading-3">
@@ -56,19 +55,19 @@
             </div>
         </div>
     </header>
-    
+
     <main>
     <div class="relative py-5 overflow-hidden">
         <canvas id="bff" class="absolute w-full h-full pointer-events-none -z-10"></canvas>
         <!--ABOUT-->
-        <section class="About-wrapper pt-1 z-10" id="bio">
-            <div class="col-span-5 sm:col-span-2 md:col-span-1 px-10 sm:px-0 pt-5 sm:pt-0 pb-20 sm:pb-0">
+        <section class="About-wrapper z-10" id="bio">
+            <div class="flex flex-col justify-center sm:block col-span-5 sm:col-span-2 md:col-span-1 px-20 sm:px-0 pt-5 sm:pt-0 pb-20 sm:pb-0">
                 <p class="text-sm sm:text-xs text-pretty">is a new media artist and researcher based between Rotterdam (NL) and Venice (IT). His practice stems from a passion for the natural sciences and takes shape in an ongoing artscience research exploring the boundary between living and non-living systems. The digital (and non-digital) materials he works with include modular sound environments, 3D and rendering, computational and simulation systems, and his works have been exhibited at various venues across Europe, ranging from the Netherlands to Czech Republic and Italy.<br><br> Alongside his artistic work, he takes on commissions in procedural and generative sound, interactive and simulation-based systems, 3D modelling, management and production of exhibitions, installations and research projects.</p>
             </div>
         </section>
         <!--INFO-->
-        <section class="hidden grid grid-cols-5 gap-2 pt-1 text-sm sm:text-xs" id="info">
-            <div class="InfoColumn-wrapper">
+        <section class="hidden grid grid-flow-col auto-cols-[49%] sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-5 gap-2 text-sm sm:text-xs overflow-x-auto sm:overflow-x-visible snap-x snap-mandatory overscroll-x-contain" id="info">            
+            <div class="InfoColumn-wrapper hidden sm:block">
                 <p>If you’re interested to collaborate, have inquiries or just to want to say hi — Send me an <a href="mailto:hello@alessiopinton.xyz" rel="mailto">email</a> or reach me on <a href="https://www.instagram.com/pin_tuna/" target="_blank">Instagram</a> and <a href="https://www.linkedin.com/in/alessio-pinton" target="_blank">LinkedIn</a>!! ;;P<br><br>CV and portfolio on request</p>
             </div>
             <!--JOB EXPERIENCES-->
@@ -115,13 +114,13 @@
             <div class="InfoColumn-wrapper">
                 <p>AWARDS</p>
                 <br>
-                <p>2026<br><a href="https://artoffice.info/toekenning/an-amalgam-loop-persistent-state/" target="_blank">Praktijkbijdrage for An Amalgam Loop: Persistent State</a>. Supported by <a href="https://artoffice.info/" target="_blank">Art Office, CBK Rotterdam</p>
+                <p>2026<br><a href="https://artoffice.info/toekenning/an-amalgam-loop-persistent-state/" target="_blank">Praktijkbijdrage for An Amalgam Loop: Persistent State</a>. Supported by <a href="https://artoffice.info/" target="_blank">Art Office, CBK Rotterdam</a></p>
                 <br>
-                <p>2025<br><a href="https://artoffice.info/toekenning/an-amalgam-loop-participation-to-murf-murw-festival-2025/" target="_blank">Praktijkbijdrage for An Amalgam Loop</a>. Supported by <a href="https://artoffice.info/" target="_blank">Art Office, CBK Rotterdam</p>
+                <p>2025<br><a href="https://artoffice.info/toekenning/an-amalgam-loop-participation-to-murf-murw-festival-2025/" target="_blank">Praktijkbijdrage for An Amalgam Loop</a>. Supported by <a href="https://artoffice.info/" target="_blank">Art Office, CBK Rotterdam</a></p>
                 <br>
                 <p>EXHIBITIONS & ARTICLES</p>
                 <br>
-                <p>2026<br><a href="https://www.bolzanoartweeks.com/partner" target="_blank">Bolzano Art Weeks 26 - Regard(en)! Regreen! Regrow!</a>, MM Design, Bolzano (NL). Organized by Cooperativa 19, Südtiroler Künstlerbund and Südtirol Kultur.</p>
+                <p>2026<br><a href="https://www.bolzanoartweeks.com/partner" target="_blank">Bolzano Art Weeks 26 - Regard(en)! Regreen! Regrow!</a>, MM Design, Bolzano (IT). Organized by Cooperativa 19, Südtiroler Künstlerbund and Südtirol Kultur.</p>
                 <br>
                 <p>2026<br><a href="https://kit-space.org/gallery" target="_blank">From One to Another</a>, KIT Space, Rotterdam (NL). Organized by KIT Space</p>
                 <br>
