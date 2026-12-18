@@ -34,6 +34,13 @@
   font-style: normal;
 }
 
+#info {
+  scrollbar-width: none; /* Firefox */
+}
+#info::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
+}
+
 @layer components {
 
   /*Homepage*/
@@ -45,7 +52,7 @@
   display: none; /* Chrome, Edge, Safari */
   }
   .InfoColumn-wrapper {
-    @apply col-span-1 break-words h-[75vh] overflow-y-auto;
+    @apply col-span-1 break-words h-[75vh] overflow-y-auto snap-start;
     scrollbar-width: none; /* Firefox */
   }
   .InfoColumn-wrapper::-webkit-scrollbar {
@@ -135,6 +142,17 @@ a:hover {
 
 button:hover {
   cursor: pointer;
+}
+
+/* Text selection rules*/
+::selection {
+  background-color: #000;
+  color: #fff;
+}
+
+.dark ::selection {
+  background-color: #fff;
+  color: #000;
 }
 
 /* Hides the arrow in most modern browsers */
