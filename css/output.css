@@ -24,8 +24,6 @@
     --text-3xl--line-height: calc(2.25 / 1.875);
     --text-4xl: 2.25rem;
     --text-4xl--line-height: calc(2.5 / 2.25);
-    --text-5xl: 3rem;
-    --text-5xl--line-height: 1;
     --text-6xl: 3.75rem;
     --text-6xl--line-height: 1;
     --default-transition-duration: 150ms;
@@ -204,9 +202,6 @@
   .sticky {
     position: sticky;
   }
-  .inset-0 {
-    inset: calc(var(--spacing) * 0);
-  }
   .start {
     inset-inline-start: var(--spacing);
   }
@@ -228,9 +223,6 @@
   .-z-10 {
     z-index: calc(10 * -1);
   }
-  .z-0 {
-    z-index: 0;
-  }
   .z-10 {
     z-index: 10;
   }
@@ -242,9 +234,6 @@
   }
   .col-span-5 {
     grid-column: span 5 / span 5;
-  }
-  .col-span-6 {
-    grid-column: span 6 / span 6;
   }
   .container {
     width: 100%;
@@ -282,14 +271,8 @@
   .table {
     display: table;
   }
-  .h-96 {
-    height: calc(var(--spacing) * 96);
-  }
   .h-\[70vh\] {
     height: 70vh;
-  }
-  .h-fit {
-    height: fit-content;
   }
   .h-full {
     height: 100%;
@@ -302,9 +285,6 @@
   }
   .w-auto {
     width: auto;
-  }
-  .w-fit {
-    width: fit-content;
   }
   .w-full {
     width: 100%;
@@ -323,6 +303,30 @@
   }
   .resize {
     resize: both;
+  }
+  .snap-x {
+    scroll-snap-type: x var(--tw-scroll-snap-strictness);
+  }
+  .snap-mandatory {
+    --tw-scroll-snap-strictness: mandatory;
+  }
+  .auto-cols-\[44\%\] {
+    grid-auto-columns: 44%;
+  }
+  .auto-cols-\[45\%\] {
+    grid-auto-columns: 45%;
+  }
+  .auto-cols-\[48\%\] {
+    grid-auto-columns: 48%;
+  }
+  .auto-cols-\[49\%\] {
+    grid-auto-columns: 49%;
+  }
+  .auto-cols-\[50\%\] {
+    grid-auto-columns: 50%;
+  }
+  .grid-flow-col {
+    grid-auto-flow: column;
   }
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -362,11 +366,17 @@
   .overflow-hidden {
     overflow: hidden;
   }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
   .overflow-x-hidden {
     overflow-x: hidden;
   }
   .overflow-y-auto {
     overflow-y: auto;
+  }
+  .overscroll-x-contain {
+    overscroll-behavior-x: contain;
   }
   .border {
     border-style: var(--tw-border-style);
@@ -386,6 +396,9 @@
   }
   .p-10 {
     padding: calc(var(--spacing) * 10);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
   }
   .px-10 {
     padding-inline: calc(var(--spacing) * 10);
@@ -465,10 +478,6 @@
   .text-2xl {
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
-  }
-  .text-3xl {
-    font-size: var(--text-3xl);
-    line-height: var(--tw-leading, var(--text-3xl--line-height));
   }
   .text-lg {
     font-size: var(--text-lg);
@@ -555,11 +564,6 @@
       grid-column: span 3 / span 3;
     }
   }
-  .sm\:col-span-4 {
-    @media (width >= 40rem) {
-      grid-column: span 4 / span 4;
-    }
-  }
   .sm\:block {
     @media (width >= 40rem) {
       display: block;
@@ -580,9 +584,24 @@
       display: inline-block;
     }
   }
+  .sm\:auto-cols-auto {
+    @media (width >= 40rem) {
+      grid-auto-columns: auto;
+    }
+  }
+  .sm\:grid-flow-row {
+    @media (width >= 40rem) {
+      grid-auto-flow: row;
+    }
+  }
   .sm\:grid-cols-5 {
     @media (width >= 40rem) {
       grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .sm\:overflow-x-visible {
+    @media (width >= 40rem) {
+      overflow-x: visible;
     }
   }
   .sm\:px-0 {
@@ -619,12 +638,6 @@
     @media (width >= 40rem) {
       font-size: var(--text-3xl);
       line-height: var(--tw-leading, var(--text-3xl--line-height));
-    }
-  }
-  .sm\:text-5xl {
-    @media (width >= 40rem) {
-      font-size: var(--text-5xl);
-      line-height: var(--tw-leading, var(--text-5xl--line-height));
     }
   }
   .sm\:text-xs {
@@ -694,6 +707,12 @@
   font-weight: 10;
   font-style: normal;
 }
+#info {
+  scrollbar-width: none;
+}
+#info::-webkit-scrollbar {
+  display: none;
+}
 @layer components {
   .About-wrapper {
     display: grid;
@@ -710,6 +729,7 @@
   .InfoColumn-wrapper {
     grid-column: span 1 / span 1;
     height: 75vh;
+    scroll-snap-align: start;
     overflow-y: auto;
     overflow-wrap: break-word;
     scrollbar-width: none;
@@ -919,6 +939,14 @@ a:hover {
 button:hover {
   cursor: pointer;
 }
+::selection {
+  background-color: #000;
+  color: #fff;
+}
+.dark ::selection {
+  background-color: #fff;
+  color: #000;
+}
 summary::marker {
   content: "" !important;
   display: none !important;
@@ -948,6 +976,11 @@ summary {
 @property --tw-skew-y {
   syntax: "*";
   inherits: false;
+}
+@property --tw-scroll-snap-strictness {
+  syntax: "*";
+  inherits: false;
+  initial-value: proximity;
 }
 @property --tw-border-style {
   syntax: "*";
@@ -1089,6 +1122,7 @@ summary {
       --tw-rotate-z: initial;
       --tw-skew-x: initial;
       --tw-skew-y: initial;
+      --tw-scroll-snap-strictness: proximity;
       --tw-border-style: solid;
       --tw-leading: initial;
       --tw-shadow: 0 0 #0000;
