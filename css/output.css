@@ -310,20 +310,8 @@
   .snap-mandatory {
     --tw-scroll-snap-strictness: mandatory;
   }
-  .auto-cols-\[44\%\] {
-    grid-auto-columns: 44%;
-  }
-  .auto-cols-\[45\%\] {
-    grid-auto-columns: 45%;
-  }
-  .auto-cols-\[48\%\] {
-    grid-auto-columns: 48%;
-  }
   .auto-cols-\[49\%\] {
     grid-auto-columns: 49%;
-  }
-  .auto-cols-\[50\%\] {
-    grid-auto-columns: 50%;
   }
   .grid-flow-col {
     grid-auto-flow: column;
@@ -402,6 +390,9 @@
   }
   .px-10 {
     padding-inline: calc(var(--spacing) * 10);
+  }
+  .px-20 {
+    padding-inline: calc(var(--spacing) * 20);
   }
   .py-2 {
     padding-block: calc(var(--spacing) * 2);
@@ -716,11 +707,9 @@
 @layer components {
   .About-wrapper {
     display: grid;
+    height: 75vh;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     overflow-y: auto;
-    @media (width >= 40rem) {
-      height: 75vh;
-    }
     scrollbar-width: none;
   }
   .About-wrapper::-webkit-scrollbar {
